@@ -54,7 +54,7 @@ const config = {
   maxWorkers: '50%',
   workerIdleMemoryLimit: '512MB',
   transformIgnorePatterns: [
-    'node_modules/(?!(.*\\.mjs$|sundial|sinon|internmap|crossfilter))',
+    'node_modules/(?!(.*\\.mjs$|sinon|internmap))',
   ],
 };
 
