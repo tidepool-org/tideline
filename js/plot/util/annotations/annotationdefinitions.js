@@ -116,6 +116,28 @@ var definitions = {
       source = defs.sourceText(source);
       return t('We have fabricated this basal segment from a {{source}} new day event; it was not provided directly as basal data', {source: source});
     },
+    'tandem/basal/in-progress': function(source, defs) {
+      source = defs.sourceText(source);
+      return t('This basal rate was still being delivered when the data was last uploaded, so it is shown up to the last time {{source}} reported it.', {source: source});
+    },
+    'tandem/basal/off-schedule-rate': function() {
+      return t('This basal rate does not match the basal schedule rate, so we could not determine how long it lasted.');
+    },
+    'tandem/basal/flat-rate': function() {
+      return t('This basal rate lasted more than 5 days, so we only show the first 5 days of it.');
+    },
+    'tandem/basal/fabricated-from-occlusion-alarm': function(source, defs) {
+      source = defs.sourceText(source);
+      return t('We have fabricated this suspend from a {{source}} occlusion alarm; it was not provided directly as basal data.', {source: source});
+    },
+    'tandem/basal/temp-without-rate-change': function(source, defs) {
+      source = defs.sourceText(source);
+      return t('We have fabricated this temp basal from its start and stop events, as {{source}} did not report a change in basal rate.', {source: source});
+    },
+    'tandem/time/estimate-is-pump-clock': function(source, defs) {
+      source = defs.sourceText(source);
+      return t("The time of this data comes from the pump's clock, as {{source}} could not determine the actual time after the pump restarted.", {source: source});
+    },
     'tandem/pumpSettingsOverride/estimated-duration': function(source, defs) {
       source = defs.sourceText(source);
       return t('We have estimated the duration of this override; it was not provided directly by {{source}}', {source: source});
@@ -128,6 +150,14 @@ var definitions = {
     },
     'basal/unknown-duration': function(source, defs) {
       return t('Because of how {{source}} reports the data, we could not determine the duration of this basal rate segment.', {source: source});
+    },
+    'final-basal/fabricated-from-schedule': function(source, defs) {
+      source = defs.sourceText(source);
+      return t('We are estimating the duration of this basal rate using the active basal schedule, because {{source}} had not yet reported when it ended at the time of upload.', {source: source});
+    },
+    'status/incomplete-tuple': function(source, defs) {
+      source = defs.sourceText(source);
+      return t("{{source}} reported this suspend or resume without its matching event, so we can't tell how long insulin delivery was suspended.", {source: source});
     },
     'stats-insufficient-data': function() {
       return t('There is not enough data to show this statistic.');
@@ -152,6 +182,9 @@ var definitions = {
     },
     'time-change': function() {
       return t('The date and/or time settings of your device were changed recently, and this datum may overlap in the timeline display with other data from the same device.');
+    },
+    'bolus/extended-in-progress': function() {
+      return t('This extended bolus was still being delivered when the data was last uploaded.');
     },
     'bolus/mutable': function() {
       return t('Confirmation of bolus delivery pending. Actual delivered amount may differ after completion is confirmed.');

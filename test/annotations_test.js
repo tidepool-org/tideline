@@ -50,6 +50,36 @@ describe('annotation definitions', function() {
         expect(annotations.default('demo')).to.equal(expected);
       });
     });
+
+    describe('final-basal/fabricated-from-schedule', function() {
+      it('should return the final basal text with the source', function() {
+        var expected = 'We are estimating the duration of this basal rate using the active basal schedule, because Demo had not yet reported when it ended at the time of upload.';
+        expect(annotations.main({code: 'final-basal/fabricated-from-schedule'}, 'demo')).to.equal(expected);
+      });
+    });
+
+    describe('status/incomplete-tuple', function() {
+      it('should return the incomplete tuple text with the source', function() {
+        var expected = 'Demo reported this suspend or resume without its matching event, so we can\'t tell how long insulin delivery was suspended.';
+        expect(annotations.main({code: 'status/incomplete-tuple'}, 'demo')).to.equal(expected);
+      });
+    });
+
+    describe('Tandem annotations', function() {
+      _.each({
+        'tandem/basal/in-progress': 'This basal rate was still being delivered when the data was last uploaded, so it is shown up to the last time Demo reported it.',
+        'bolus/extended-in-progress': 'This extended bolus was still being delivered when the data was last uploaded.',
+        'tandem/time/estimate-is-pump-clock': 'The time of this data comes from the pump\'s clock, as Demo could not determine the actual time after the pump restarted.',
+        'tandem/basal/off-schedule-rate': 'This basal rate does not match the basal schedule rate, so we could not determine how long it lasted.',
+        'tandem/basal/flat-rate': 'This basal rate lasted more than 5 days, so we only show the first 5 days of it.',
+        'tandem/basal/fabricated-from-occlusion-alarm': 'We have fabricated this suspend from a Demo occlusion alarm; it was not provided directly as basal data.',
+        'tandem/basal/temp-without-rate-change': 'We have fabricated this temp basal from its start and stop events, as Demo did not report a change in basal rate.',
+      }, function(expected, code) {
+        it('should return the exact text for ' + code, function() {
+          expect(annotations.main({code: code}, 'demo')).to.equal(expected);
+        });
+      });
+    });
   });
 
   describe('lead text', function() {
