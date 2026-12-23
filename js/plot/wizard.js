@@ -39,14 +39,11 @@ module.exports = function(pool, opts) {
     opts.xScale = pool.xScale().copy();
 
     selection.each(function(currentData) {
-      var withAnnotations = _.filter(currentData, function(d) {
-        if (d.annotations) {
-          return true;
-        }
-        else if (d.bolus) {
-          return d.bolus.annotations;
-        }
-      });
+      // the annotation plotter only reads d.annotations, so give each wizard its bolus's annotations too
+      var withAnnotations = _.filter(_.map(currentData, function(d) {
+        var annotations = _.concat(d.annotations || [], _.get(d, 'bolus.annotations') || []);
+        return _.assign({}, d, { annotations: _.uniqBy(annotations, 'code') });
+      }), function(d) { return d.annotations.length > 0; });
 
       drawBolus.annotations(withAnnotations);
 

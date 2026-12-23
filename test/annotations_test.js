@@ -64,6 +64,22 @@ describe('annotation definitions', function() {
         expect(annotations.main({code: 'status/incomplete-tuple'}, 'demo')).to.equal(expected);
       });
     });
+
+    describe('Tandem annotations', function() {
+      _.each({
+        'tandem/basal/in-progress': 'This basal rate was still being delivered when the data was last uploaded, so it is shown up to the last time Demo reported it.',
+        'bolus/extended-in-progress': 'This extended bolus was still being delivered when the data was last uploaded.',
+        'tandem/time/estimate-is-pump-clock': 'The time of this data comes from the pump\'s clock, as Demo could not determine the actual time after the pump restarted.',
+        'tandem/basal/off-schedule-rate': 'This basal rate does not match the basal schedule rate, so we could not determine how long it lasted.',
+        'tandem/basal/flat-rate': 'This basal rate lasted more than 5 days, so we only show the first 5 days of it.',
+        'tandem/basal/fabricated-from-occlusion-alarm': 'We have fabricated this suspend from a Demo occlusion alarm; it was not provided directly as basal data.',
+        'tandem/basal/temp-without-rate-change': 'We have fabricated this temp basal from its start and stop events, as Demo did not report a change in basal rate.',
+      }, function(expected, code) {
+        it('should return the exact text for ' + code, function() {
+          expect(annotations.main({code: code}, 'demo')).to.equal(expected);
+        });
+      });
+    });
   });
 
   describe('lead text', function() {
